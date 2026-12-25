@@ -1,0 +1,83 @@
+@startuml 05-data-model
+title Data model: RoommateMatch (UML class diagram, multiplicities on the links)
+hide circle
+hide methods
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 55
+class User {
+  id : uuid <<PK>>
+  email : text <<unique>>
+  passwordHash : text
+  role : student | administrator
+  blockedAt : timestamp?
+}
+class Session {
+  id : uuid <<PK>>
+  userId : uuid <<FK>>
+  tokenHash : text
+  expiresAt : timestamp
+}
+class ConsentRecord {
+  id : uuid <<PK>>
+  userId : uuid <<FK>>
+  purpose : service | research
+  textVersion : text
+  givenAt : timestamp
+  withdrawnAt : timestamp?
+}
+class StudentProfile {
+  userId : uuid <<PK, FK>>
+  displayName : text
+  university : text
+  about : text?
+  visible : boolean
+}
+class QuestionnaireResponse {
+  userId : uuid <<PK, FK>>
+  bedtime, wake : numeric
+  cleanliness, noise : 1..5
+  quietStudy, guests : 1..5
+  smokes : boolean
+  chores, conflict : enum
+  updatedAt : timestamp
+}
+class AccommodationPreference {
+  userId : uuid <<PK, FK>>
+  city : text
+  budgetMin, budgetMax : integer
+  acceptsSmoker : boolean
+  cityMandatory : boolean
+  budgetMandatory : boolean
+  smokingMandatory : boolean
+}
+class CompatibilityPrediction {
+  id : uuid <<PK>>
+  studentId : uuid <<FK>>
+  candidateId : uuid <<FK>>
+  score : numeric
+  method : model | rules
+  modelVersion : text
+  createdAt : timestamp
+}
+class Report {
+  id : uuid <<PK>>
+  reporterId : uuid <<FK>>
+  reportedId : uuid <<FK>>
+  reason : text
+  status : open | closed
+}
+class SavedCandidate {
+  studentId : uuid <<PK, FK>>
+  candidateId : uuid <<PK, FK>>
+}
+User "1" -up- "0..*" Session : opens
+User "1" -up- "0..*" ConsentRecord : gives
+User "1" -left- "0..1" StudentProfile : has
+User "1" -down- "0..1" QuestionnaireResponse : answers
+User "1" -down- "0..1" AccommodationPreference : sets
+User "2" -down- "0..*" CompatibilityPrediction : compared
+User "2" -right- "0..*" Report : in
+User "2" -up- "0..*" SavedCandidate : in
+@enduml

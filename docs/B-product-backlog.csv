@@ -1,0 +1,31 @@
+Summary,Description,Priority,Estimation,Assignee,Sprint
+"[NFR-08, NFR-05] Database schema with constraints, idempotent writes","PB-01. Acceptance: Inserting an answer for a missing user, or a second answer set for the same user, fails with a database constraint error.; The same registration or questionnaire request sent 10 times leaves exactly one row.",Must,1h,Mirasbek Idiatulla,Sprint 1
+[FR-01] Registration,PB-02. Acceptance: A valid email and a password of at least 8 characters return 201 and create one account; a second request with the same email returns 409 and creates none.,Must,4h,Ayan Matayev,Sprint 1
+[FR-02] Sign-in and sign-out,PB-03. Acceptance: Correct credentials return 200 and a session token; wrong credentials return 401; after sign-out the same token returns 401.,Must,3h,Mirasbek Idiatulla,Sprint 1
+[FR-04] Lifestyle questionnaire,"PB-04. Acceptance: A full set of valid answers is saved; a missing or out-of-range answer returns 400, names the field and saves nothing.",Must,6h,Ayan Matayev,Sprint 1
+[NFR-02] Security,PB-05. Acceptance: All stored passwords are bcrypt or Argon2 hashes; 100% of endpoints except registration and sign-in return 401 without a token.,Must,2h,Mirasbek Idiatulla,Sprint 1
+[NFR-09] Collect labeled pairs from 30 students,"PB-06. Acceptance: On at least 100 labeled pairs of real students, with no student in both training and test data, the mean F1 of the model exceeds the F1 of the rules and of the majority class by more than 0.05.",Must,6h,Ayan Matayev,Sprint 1
+[FR-03] Student profile,PB-07. Acceptance: Values saved with PUT are returned unchanged by GET; an edit of another student's profile returns 403.,Must,4h,Ayan Matayev,Sprint 2
+[FR-05] Preferences and mandatory constraints,PB-08. Acceptance: Saved values and mandatory marks are returned unchanged; a minimum budget above the maximum returns 400.,Must,3h,Ayan Matayev,Sprint 2
+[FR-06] Candidate discovery,PB-09. Acceptance: On a test set of 20 students the returned set equals the expected set; with no eligible candidates the response is 200 with an empty list and the app shows a message.,Must,4h,Mirasbek Idiatulla,Sprint 2
+[FR-07] Compatibility prediction,"PB-10. Acceptance: With an approved model file the response has method ""model"", its version and one score from 0 to 1 per candidate; an invalid answer returns 422 and no score.",Must,3h,Mirasbek Idiatulla,Sprint 2
+[FR-08] Ranking,PB-11. Acceptance: Scores in the list never increase from top to bottom; the same input in a different order gives an identical list.,Must,4h,Ayan Matayev,Sprint 2
+[NFR-03] Privacy,PB-12. Acceptance: Every database field has a purpose in the field list; the database server is located in Kazakhstan; responses about other students contain 0 emails.,Must,1h,Ayan Matayev,Sprint 2
+[NFR-10] Honest presentation of scores,"PB-13. Acceptance: Every screen with a score states that it is automated, names the method (model or rules) and contains no words that promise success.",Must,1h,Ayan Matayev,Sprint 2
+[FR-09] Compatibility explanation,"PB-14. Acceptance: For each candidate the app shows at least one similarity or difference, and each one equals the stored answers of the pair.",Must,3h,Ayan Matayev,Sprint 3
+[FR-12] Questionnaire update,"PB-15. Acceptance: After a changed answer is saved, the next recommendation request uses the new value.",Must,3h,Ayan Matayev,Sprint 3
+[FR-13] Consent and account deletion,"PB-16. Acceptance: Without a consent record, saving answers returns 403; after deletion no row with the student's id remains in any table.",Must,3h,Mirasbek Idiatulla,Sprint 3
+[FR-14] Matching error handling,"PB-17. Acceptance: With the ML Service stopped, or with a damaged model file, the app shows the message and a Retry button, and the response contains no score.",Must,2h,Ayan Matayev,Sprint 3
+[NFR-01] Performance,"PB-18. Acceptance: With 100 candidates and 5 parallel users, at least 95% of 100 standard requests finish within 2 s and at least 95% of 100 recommendation requests within 5 s.",Must,1h,Mirasbek Idiatulla,Sprint 3
+[NFR-04] Usability,PB-19. Acceptance: At least 80% of 5 to 8 test students complete each of the tasks UX-01 to UX-05 without help.,Must,5h,Ayan Matayev,Sprint 3
+[NFR-09] Train the model and run the evaluation gate,"PB-20. Acceptance: On at least 100 labeled pairs of real students, with no student in both training and test data, the mean F1 of the model exceeds the F1 of the rules and of the majority class by more than 0.05.",Must,4h,Mirasbek Idiatulla,Sprint 3
+[FR-20] Profile visibility,"PB-21. Acceptance: While the profile is hidden, it is absent from every recommendation list; after it is shown again, it returns.",Should,3h,Mirasbek Idiatulla,
+[FR-10] Candidate profile page,PB-22. Acceptance: Selecting a candidate opens that candidate's profile; the response contains no email; a deleted profile returns 404 and a message.,Should,4h,Ayan Matayev,
+[FR-11] Search filters,PB-23. Acceptance: Two filters applied together return only candidates that meet both; Clear restores the full list.,Should,5h,Ayan Matayev,
+[NFR-07] Compatibility,PB-24. Acceptance: Tasks UX-01 to UX-05 pass on Android 13 and on Android 15.,Should,4h,Ayan Matayev,
+[NFR-06] Maintainability,"PB-25. Acceptance: On a clean computer the README steps start all parts in at most 30 minutes, and 100% of merged pull requests have an approval of the other developer.",Should,4h,Ayan Matayev,
+[FR-16] Student status verification,PB-26. Acceptance: The mark appears only after the emailed code is entered; a wrong code returns 400 and no mark.,Could,6h,Mirasbek Idiatulla,
+[FR-17] Reporting a student,"PB-27. Acceptance: A report with a reason is stored with status ""open""; a report without a reason returns 400.",Could,4h,Ayan Matayev,
+[FR-18] Saved candidates,"PB-28. Acceptance: A saved candidate appears in the student's own list, disappears after removal and is absent from other students' lists.",Could,3h,Ayan Matayev,
+[FR-19] Report review and blocking,PB-29. Acceptance: An administrator receives open reports with reasons; a student receives 403; a blocked account receives 403 at sign-in.,Could,6h,Mirasbek Idiatulla,
+[FR-15] In-app chat,PB-30. Acceptance: A message reaches the addressed student; a third student who requests the conversation receives 403.,Won't,16h,Ayan Matayev,

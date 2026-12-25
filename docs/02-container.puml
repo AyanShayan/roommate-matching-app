@@ -1,0 +1,20 @@
+@startuml 02-container
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+skinparam PackageTitleAlignment left
+title Container diagram: RoommateMatch (C4 model, level 2)
+Person(student, "Student")
+Person(admin, "Administrator", "Could have")
+System_Boundary(rm, "RoommateMatch") {
+  Container(mobile, "Mobile App", "React Native, Expo", "Profile, questionnaire, ranked candidates, explanations")
+  Container(api, "Backend API", "NestJS, TypeScript", "Accounts, access rules, mandatory constraints, explanations")
+  Container(ml, "ML Service", "FastAPI, scikit-learn", "Pair features and compatibility scores")
+  ContainerDb(db, "PostgreSQL Database", "PostgreSQL, Prisma", "Accounts, answers, preferences, consents")
+}
+Rel(student, mobile, "Uses")
+Rel(mobile, api, "Sends requests, receives ranked candidates", "HTTPS, JSON")
+Rel(admin, api, "Reviews reports", "HTTPS, JSON")
+Rel_L(api, ml, "Sends answers without identity, receives scores", "internal HTTP, JSON")
+Rel_R(api, db, "Reads and writes records", "SQL")
+
+@enduml

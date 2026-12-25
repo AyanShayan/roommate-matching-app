@@ -1,0 +1,12 @@
+@startuml 01-context
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+skinparam PackageTitleAlignment left
+title System Context diagram: RoommateMatch (C4 model, level 1)
+Person(student, "Student", "Looks for a roommate and can be a candidate for others")
+Person(admin, "Administrator", "Reviews reports (Could have)")
+System(rm, "RoommateMatch", "Recommends compatible roommates and explains each match. Does not assign rooms")
+Rel(student, rm, "Fills in profile and questionnaire, views ranked candidates")
+Rel(admin, rm, "Reviews reports, blocks accounts")
+
+@enduml

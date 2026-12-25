@@ -1,0 +1,24 @@
+@startuml 03b-component-ml-service
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+skinparam PackageTitleAlignment left
+title Component diagram: ML Service (C4 model, level 3)
+Container(api, "Backend API", "NestJS, TypeScript")
+Container_Boundary(ml, "ML Service") {
+  Component(papi, "PredictionApi", "FastAPI", "Validates StudentAnswers, chooses the scorer, returns scores")
+  Component(pfb, "PairFeatureBuilder", "NumPy", "Ten symmetric features of a pair")
+  Component(rules, "RuleBasedScorer", "NumPy", "Fixed weights, baseline")
+  Component(model, "CompatibilityModel", "scikit-learn", "Trained model, version, gate status")
+  Component(gate, "EvaluationGate", "scikit-learn, offline", "Compares the model with the baselines")
+  Component(ds, "PairDataset", "Python, offline", "Labeled pairs from CSV files")
+}
+Rel(api, papi, "POST /predict-compatibility", "internal HTTP, JSON")
+Rel(papi, pfb, "Builds features")
+Rel(papi, model, "Scores, if approved")
+Rel(papi, rules, "Scores otherwise")
+Rel_U(gate, model, "Sets gate status")
+Rel_U(gate, rules, "Uses as baseline")
+Rel_U(ds, pfb, "Builds features")
+Rel_L(gate, ds, "Reads labeled pairs")
+
+@enduml

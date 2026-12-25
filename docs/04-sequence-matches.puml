@@ -1,0 +1,40 @@
+@startuml 04-sequence-matches
+title Sequence diagram: a student gets ranked candidates (UML)
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor Student
+participant "Mobile App" as M
+participant "Backend API" as B
+database "PostgreSQL Database" as D
+participant "ML Service" as L
+Student -> M : open Matches
+M -> B : GET /recommendations (session token)
+B -> B : AuthModule checks the session
+alt session is not valid
+  B --> M : 401
+  M --> Student : sign-in screen
+else session is valid
+  B -> D : read own answers; select candidates\nthat meet mandatory constraints both ways
+  D --> B : eligible candidates
+  alt no eligible candidates
+    B --> M : 200, empty list
+    M --> Student : "No candidates match your constraints"
+  else candidates found
+    B -> L : POST /predict-compatibility\n(answers and random references only)
+    alt ML Service answers within 3 s
+      L --> B : method, model_version, ranked scores
+      B -> D : store score, method, model_version
+      B -> B : RecommendationModule adds\nsimilarities and differences
+      B --> M : 200, ranked candidates
+      M --> Student : ranked list with explanations
+      Student -> M : open a candidate
+      M --> Student : similarities and differences
+    else timeout, 422 or 503
+      L --> B : error or no answer
+      B --> M : 503, no score
+      M --> Student : error message and Retry button
+    end
+  end
+end
+@enduml

@@ -1,0 +1,31 @@
+@startuml 03a-component-backend-api
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+skinparam PackageTitleAlignment left
+title Component diagram: Backend API (C4 model, level 3)
+Container(mobile, "Mobile App", "React Native, Expo")
+Container_Boundary(api, "Backend API") {
+  Component(auth, "AuthModule", "NestJS module", "Registration, sign-in, sessions, access guard")
+  Component(profile, "ProfileModule", "NestJS module", "Profiles, preferences, visibility")
+  Component(quest, "QuestionnaireModule", "NestJS module", "Validates and stores answers")
+  Component(rec, "RecommendationModule", "NestJS module", "Mandatory constraints, ranking, explanations")
+  Component(priv, "PrivacyModule", "NestJS module", "Consent and account deletion")
+  Component(mod, "ModerationModule", "NestJS module", "Reports and blocking (Could have)")
+}
+Container(ml, "ML Service", "FastAPI, scikit-learn")
+ContainerDb(db, "PostgreSQL Database", "PostgreSQL, Prisma")
+Rel(mobile, auth, "Registers, signs in")
+Rel(mobile, profile, "Edits profile and preferences")
+Rel(mobile, quest, "Submits answers")
+Rel(mobile, rec, "Requests matches")
+Rel(mobile, priv, "Gives consent, deletes account")
+Rel(mobile, mod, "Sends reports")
+Rel(rec, ml, "POST /predict-compatibility")
+Rel(auth, db, "Accounts, sessions")
+Rel(profile, db, "Profiles, preferences")
+Rel(quest, db, "Answers")
+Rel(rec, db, "Eligible candidates")
+Rel(priv, db, "Consents, deletion")
+Rel(mod, db, "Reports")
+
+@enduml

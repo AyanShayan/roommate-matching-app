@@ -1,0 +1,7 @@
+Labeled pairs:      135 (60 mutual yes)
+F1 model:           0.739
+F1 rules:           0.671
+F1 majority class:  0.000
+Gate (margin 0.05): PASSED
+Used for ranking:   no, the service keeps the rules
+SYNTHETIC DATA: this result says nothing about real students.

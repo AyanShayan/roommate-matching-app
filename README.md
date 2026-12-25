@@ -40,16 +40,13 @@ Tomiris Zhaksylyk
 The core application will include student accounts, profiles, lifestyle questionnaires, ML-based roommate recommendations, and compatibility results. Messaging and push notifications are potential future features.
 
 ## Current Status
-Planning and design phase — Pre-Defense 1.
-Target submission: October 24, 2026.
-
-The application and ML model are not yet implemented.
+Design phase, Practical Assignment 2 (December 2026). The proof of concept of the ML Service runs (`ml-service/`). The mobile app and the backend are not implemented yet, and no model has been trained on real students.
 
 ## Project Management
 YouTrack: https://ayanshayan.youtrack.cloud/projects/RMM
 
 ## Documentation
-Project documentation is organized in the docs/ directory. Diagrams and prototype materials will be added as they are completed.
+The current requirements, plan and architecture are in [docs/pa2](docs/pa2/README.md). Documents of Pre-Defense 1 are in the other folders of `docs/`.
 
 ## Installation and Testing
-Setup, execution, and testing instructions will be provided when the first runnable implementation is available.
+See [ml-service/README.md](ml-service/README.md). Setup of the mobile app and the backend will be added with their first runnable version.

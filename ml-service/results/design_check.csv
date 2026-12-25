@@ -1,0 +1,10 @@
+scenario,students,pairs,f1_model,f1_rules,f1_majority,pass_rate_margin_0.00,pass_rate_margin_0.05,pass_rate_margin_0.10
+same_as_rules,30,135,0.719,0.754,0.056,0.217,0.02,0.0
+same_as_rules,60,270,0.744,0.758,0.001,0.297,0.007,0.0
+same_as_rules,90,405,0.75,0.758,0.0,0.31,0.0,0.0
+differs_from_rules,30,135,0.815,0.714,0.265,0.973,0.837,0.507
+differs_from_rules,60,270,0.836,0.723,0.183,1.0,0.967,0.663
+differs_from_rules,90,405,0.841,0.724,0.155,1.0,0.993,0.747
+no_signal,30,135,0.43,0.503,0.0,0.107,0.003,0.0
+no_signal,60,270,0.471,0.517,0.0,0.067,0.003,0.0
+no_signal,90,405,0.491,0.519,0.0,0.047,0.0,0.0

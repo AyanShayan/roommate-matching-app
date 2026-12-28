@@ -1,4 +1,6 @@
 
+
+> Version 1.0, kept as the Pre-Defense 1 record. The current version is [docs/pa2/A-srs.md](../pa2/A-srs.md).
 # Software Requirements Specification (SRS)
 
 ## Development of a Compatibility-Based Roommate Matching Application for University Students

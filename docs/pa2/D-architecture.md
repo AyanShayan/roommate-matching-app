@@ -48,7 +48,7 @@ Names are identical everywhere. "Planned" parts do not exist yet and must use th
 | Backend API | Container | in development: `backend/` |
 | ML Service | Container | **runs:** `ml-service/` |
 | PostgreSQL Database | Container | **runs:** `backend/prisma/schema.prisma` |
-| AuthModule | Component of Backend API | planned: class `AuthModule` |
+| AuthModule | Component of Backend API | **runs:** class `AuthModule` in `backend/src/auth/auth.module.ts` |
 | ProfileModule | Component of Backend API | planned: class `ProfileModule` |
 | QuestionnaireModule | Component of Backend API | planned: class `QuestionnaireModule` |
 | RecommendationModule | Component of Backend API | planned: class `RecommendationModule` |

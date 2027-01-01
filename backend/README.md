@@ -1,6 +1,8 @@
 # Backend API
 
-The NestJS server of RoommateMatch with a PostgreSQL database (Prisma). Implemented so far: the database schema (PB-01).
+The NestJS server of RoommateMatch with a PostgreSQL database (Prisma). Implemented so far: the database schema (PB-01), registration, sign-in and sign-out (PB-02, PB-03) and their security (PB-05). The contract with the Mobile App is [docs/api/openapi.yaml](../docs/api/openapi.yaml).
+
+Use invented accounts only: consent (FR-13) is not implemented yet.
 
 Needs Node.js 22 or newer and PostgreSQL 16 or newer.
 
@@ -18,7 +20,16 @@ npm ci
 cp .env.example .env            # Windows: copy .env.example .env
 npm run build
 npm run db:deploy
+npm start
 ```
+
+The server listens on port 3000, like the mock server of the Mobile App, so the app needs no other setting. Stop the mock server first.
+
+## Security (NFR-02)
+
+- Passwords are stored as bcrypt hashes, session tokens as SHA-256 hashes.
+- The access guard covers every endpoint. Only those marked `@Public()` work without a token.
+- A session ends after 7 days or at sign-out.
 
 ## Test
 

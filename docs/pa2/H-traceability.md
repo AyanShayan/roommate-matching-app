@@ -2,8 +2,8 @@
 
 | Requirement | Name | Priority | Backlog item | Architecture component | Test | Test status |
 |---|---|---|---|---|---|---|
-| FR-01 | Registration | Must | PB-02 | Mobile App, AuthModule | FT-01, FT-02 | planned |
-| FR-02 | Sign-in and sign-out | Must | PB-03 | Mobile App, AuthModule | FT-03, FT-04, FT-20 | planned |
+| FR-01 | Registration | Must | PB-02 | Mobile App, AuthModule | FT-01, FT-02 | passes for the Backend API |
+| FR-02 | Sign-in and sign-out | Must | PB-03 | Mobile App, AuthModule | FT-03, FT-04, FT-20 | passes for the Backend API |
 | FR-03 | Student profile | Must | PB-07 | Mobile App, ProfileModule | FT-05 | planned |
 | FR-04 | Lifestyle questionnaire | Must | PB-04 | Mobile App, QuestionnaireModule | FT-06, FT-07 | planned |
 | FR-05 | Preferences and mandatory constraints | Must | PB-08 | Mobile App, ProfileModule | FT-08 | planned |
@@ -23,7 +23,7 @@
 | FR-19 | Report review and blocking | Could | PB-29 | ModerationModule, AuthModule | FT-26 | planned |
 | FR-20 | Profile visibility | Should | PB-21 | Mobile App, ProfileModule, RecommendationModule | FT-27 | planned |
 | NFR-01 | Performance | Must | PB-18 | Backend API, ML Service | PERF-01 | planned |
-| NFR-02 | Security | Must | PB-05 | AuthModule | SEC-01, SEC-04 | planned |
+| NFR-02 | Security | Must | PB-05 | AuthModule | SEC-01, SEC-04 | passes |
 | NFR-03 | Privacy | Must | PB-12 | PostgreSQL Database, PrivacyModule, ProfileModule | PRV-01, SEC-06 | planned |
 | NFR-04 | Usability | Must | PB-19 | Mobile App | UX-01 to UX-05 | planned |
 | NFR-05 | Reliability | Must | PB-01 | Backend API, PostgreSQL Database | REL-01 | planned |

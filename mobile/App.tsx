@@ -1,20 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { AuthProvider, useAuth } from './src/auth/AuthContext';
+import { CredentialsScreen } from './src/screens/CredentialsScreen';
+import { HomeScreen } from './src/screens/HomeScreen';
+
+function CurrentScreen() {
+  const { token } = useAuth();
+  if (token === undefined) return null; // the saved session is still being read
+  return token ? <HomeScreen /> : <CredentialsScreen />;
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <CurrentScreen />
+      </AuthProvider>
+      <StatusBar style="dark" />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

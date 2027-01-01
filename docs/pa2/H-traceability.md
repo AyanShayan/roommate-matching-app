@@ -29,13 +29,13 @@
 | NFR-05 | Reliability | Must | PB-01 | Backend API, PostgreSQL Database | REL-01 | planned |
 | NFR-06 | Maintainability | Should | PB-25 | Mobile App, Backend API, ML Service | MNT-01 | planned |
 | NFR-07 | Compatibility | Should | PB-24 | Mobile App | CMP-01 | planned |
-| NFR-08 | Data integrity | Must | PB-01 | PostgreSQL Database | DI-01 | planned |
+| NFR-08 | Data integrity | Must | PB-01 | PostgreSQL Database | DI-01 | passes |
 | NFR-09 | ML quality | Must | PB-06, PB-20 | EvaluationGate, PairDataset, CompatibilityModel, RuleBasedScorer, PairFeatureBuilder | ML-02 to ML-06 | ML-02 to ML-05 pass; ML-06 planned |
 | NFR-10 | Honest presentation of scores | Must | PB-13 | Mobile App, PredictionApi | XP-01, ML-01 | ML-01 passes; XP-01 planned |
 
 (1) FR-15 is a Won't item, so no component is designed for it in this course.
 
-"Passes" means that the automated test runs in `ml-service/tests` today. "Planned" tests are run when the feature is built.
+"Passes" means that the automated test runs in `ml-service/tests` or `backend/src/test` today. "Planned" tests are run when the feature is built.
 
 ## Every component serves a requirement
 

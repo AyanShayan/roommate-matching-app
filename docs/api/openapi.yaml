@@ -1,0 +1,142 @@
+openapi: 3.0.3
+info:
+  title: RoommateMatch Backend API
+  version: 0.1.0
+  description: >
+    Contract between the Mobile App and the Backend API for Sprint 1
+    (FR-01, FR-02, FR-04). Draft: to be agreed by both developers.
+servers:
+  - url: http://localhost:3000
+security:
+  - session: []
+paths:
+  /auth/register:
+    post:
+      summary: Create an account (FR-01)
+      security: []
+      requestBody:
+        $ref: '#/components/requestBodies/Credentials'
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: { type: string, format: uuid }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '409': { $ref: '#/components/responses/Error' }
+  /auth/sign-in:
+    post:
+      summary: Open a session (FR-02)
+      security: []
+      requestBody:
+        $ref: '#/components/requestBodies/Credentials'
+      responses:
+        '200':
+          description: Session opened
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, expiresAt]
+                properties:
+                  token: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Error' }
+  /auth/sign-out:
+    post:
+      summary: Close the current session (FR-02)
+      responses:
+        '204': { description: The token is no longer valid }
+        '401': { $ref: '#/components/responses/Error' }
+  /questionnaire:
+    get:
+      summary: Read own answers (FR-04)
+      responses:
+        '200':
+          description: Saved answers
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Answers' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404':
+          description: The student has not answered yet
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    put:
+      summary: Save the full set of answers (FR-04)
+      description: >
+        Idempotent: one row per student (NFR-05). Nothing is saved if any
+        answer is missing or out of range. The 403 response without a consent
+        record (FR-13) is added in Sprint 3.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Answers' }
+      responses:
+        '200':
+          description: Answers saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Answers' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '401': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session:
+      type: http
+      scheme: bearer
+  requestBodies:
+    Credentials:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [email, password]
+            properties:
+              email: { type: string, format: email }
+              password: { type: string, minLength: 8 }
+  responses:
+    Error:
+      description: Request refused
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Invalid:
+      description: Validation failed; `fields` names each invalid field
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+        fields:
+          type: array
+          items: { type: string }
+    Answers:
+      description: >
+        Ranges follow StudentAnswers in the ML Service. Budget and smoker
+        acceptance belong to the preferences (FR-05) and are not here.
+      type: object
+      additionalProperties: false
+      required: [bedtime, wake, cleanliness, noise, quietStudy, guests, smokes, chores, conflict]
+      properties:
+        bedtime: { type: number, minimum: 20, maximum: 28, description: Hour; 26 means 02:00 }
+        wake: { type: number, minimum: 4, maximum: 14 }
+        cleanliness: { type: integer, minimum: 1, maximum: 5 }
+        noise: { type: integer, minimum: 1, maximum: 5 }
+        quietStudy: { type: integer, minimum: 1, maximum: 5 }
+        guests: { type: integer, minimum: 1, maximum: 5 }
+        smokes: { type: boolean }
+        chores: { type: string, enum: [rota, split, each_own] }
+        conflict: { type: string, enum: [talk, message, mediator] }

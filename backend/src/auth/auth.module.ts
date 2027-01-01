@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { Transform } from 'class-transformer';
 import { IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { AuthGuard, bearerToken, Public } from './auth.guard.js';
+import { BodyValidationPipe } from '../http/validation.pipe.js';
 import { AuthService } from './auth.service.js';
 
 class Credentials {
@@ -22,14 +23,14 @@ class AuthController {
 
   @Public()
   @Post('register')
-  register(@Body() body: Credentials) {
+  register(@Body(new BodyValidationPipe()) body: Credentials) {
     return this.auth.register(body.email, body.password);
   }
 
   @Public()
   @Post('sign-in')
   @HttpCode(200)
-  signIn(@Body() body: Credentials) {
+  signIn(@Body(new BodyValidationPipe()) body: Credentials) {
     return this.auth.signIn(body.email, body.password);
   }
 

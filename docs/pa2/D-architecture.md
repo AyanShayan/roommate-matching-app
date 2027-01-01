@@ -50,7 +50,7 @@ Names are identical everywhere. "Planned" parts do not exist yet and must use th
 | PostgreSQL Database | Container | **runs:** `backend/prisma/schema.prisma` |
 | AuthModule | Component of Backend API | **runs:** class `AuthModule` in `backend/src/auth/auth.module.ts` |
 | ProfileModule | Component of Backend API | planned: class `ProfileModule` |
-| QuestionnaireModule | Component of Backend API | planned: class `QuestionnaireModule` |
+| QuestionnaireModule | Component of Backend API | **runs:** class `QuestionnaireModule` in `backend/src/questionnaire/questionnaire.module.ts` |
 | RecommendationModule | Component of Backend API | planned: class `RecommendationModule` |
 | PrivacyModule | Component of Backend API | planned: class `PrivacyModule` |
 | ModerationModule | Component of Backend API | planned: class `ModerationModule` |

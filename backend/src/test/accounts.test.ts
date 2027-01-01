@@ -97,7 +97,7 @@ test('an expired session is refused', async () => {
 test('SEC-01: every endpoint except registration and sign-in needs a token', async () => {
   const open = ['POST /auth/register', 'POST /auth/sign-in'];
   const names = api.endpoints().map(({ method, path }) => `${method} ${path}`);
-  for (const name of [...open, 'POST /auth/sign-out']) assert.ok(names.includes(name), name);
+  for (const name of [...open, 'POST /auth/sign-out', 'GET /questionnaire', 'PUT /questionnaire']) assert.ok(names.includes(name), name);
   for (const name of names.filter((n) => !open.includes(n))) {
     const [method, path] = name.split(' ');
     for (const token of [undefined, 'not-a-token']) {

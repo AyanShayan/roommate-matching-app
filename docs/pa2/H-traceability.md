@@ -5,7 +5,7 @@
 | FR-01 | Registration | Must | PB-02 | Mobile App, AuthModule | FT-01, FT-02 | passes for the Backend API |
 | FR-02 | Sign-in and sign-out | Must | PB-03 | Mobile App, AuthModule | FT-03, FT-04, FT-20 | passes for the Backend API |
 | FR-03 | Student profile | Must | PB-07 | Mobile App, ProfileModule | FT-05 | planned |
-| FR-04 | Lifestyle questionnaire | Must | PB-04 | Mobile App, QuestionnaireModule | FT-06, FT-07 | planned |
+| FR-04 | Lifestyle questionnaire | Must | PB-04 | Mobile App, QuestionnaireModule | FT-06, FT-07 | passes for the Backend API |
 | FR-05 | Preferences and mandatory constraints | Must | PB-08 | Mobile App, ProfileModule | FT-08 | planned |
 | FR-06 | Candidate discovery | Must | PB-09 | Mobile App, RecommendationModule | FT-09, FT-19 | planned |
 | FR-07 | Compatibility prediction | Must | PB-10 | PredictionApi, PairFeatureBuilder, CompatibilityModel | FT-10, FT-11 | passes |
@@ -26,7 +26,7 @@
 | NFR-02 | Security | Must | PB-05 | AuthModule | SEC-01, SEC-04 | passes |
 | NFR-03 | Privacy | Must | PB-12 | PostgreSQL Database, PrivacyModule, ProfileModule | PRV-01, SEC-06 | planned |
 | NFR-04 | Usability | Must | PB-19 | Mobile App | UX-01 to UX-05 | planned |
-| NFR-05 | Reliability | Must | PB-01 | Backend API, PostgreSQL Database | REL-01 | planned |
+| NFR-05 | Reliability | Must | PB-01 | Backend API, PostgreSQL Database | REL-01 | passes |
 | NFR-06 | Maintainability | Should | PB-25 | Mobile App, Backend API, ML Service | MNT-01 | planned |
 | NFR-07 | Compatibility | Should | PB-24 | Mobile App | CMP-01 | planned |
 | NFR-08 | Data integrity | Must | PB-01 | PostgreSQL Database | DI-01 | passes |

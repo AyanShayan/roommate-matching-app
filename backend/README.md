@@ -1,6 +1,6 @@
 # Backend API
 
-The NestJS server of RoommateMatch with a PostgreSQL database (Prisma). Implemented so far: the database schema (PB-01), registration, sign-in and sign-out (PB-02, PB-03) and their security (PB-05). The contract with the Mobile App is [docs/api/openapi.yaml](../docs/api/openapi.yaml).
+The NestJS server of RoommateMatch with a PostgreSQL database (Prisma). Implemented so far: the database schema (PB-01), registration, sign-in and sign-out (PB-02, PB-03), their security (PB-05) and the lifestyle questionnaire (PB-04). The contract with the Mobile App is [docs/api/openapi.yaml](../docs/api/openapi.yaml).
 
 Use invented accounts only: consent (FR-13) is not implemented yet.
 

@@ -58,6 +58,7 @@ Laws: https://adilet.zan.kz/rus/docs/Z1300000094 (No. 94-V) and https://adilet.z
 | Tool | Used for |
 |---|---|
 | Claude (Anthropic) | Drafting of components A to I, the report and the slides; diagrams; code and tests of the proof of concept; search for public sources |
+| Claude (Anthropic) | Mobile App in `mobile/`, my part: the code, the API contract (`docs/api/openapi.yaml`), the mock server, the tests and the README were written with Claude at my request |
 | Claude (Anthropic) | Backend API in `backend/`, the partner's part (Mirasbek Idiatulla): the code, the database schema, the tests and the README were written with Claude at his request |
 
 **My own input.** The work is based on the Project Sketch, which I wrote with Mirasbek Idiatulla without this tool: the goals, the rough requirements, the main risks, the design of the experiment and the available hours. For PA2 I decided the form of the submission (individual, with the partner's part shown separately), gave the course dates for the plan, and chose the content and number of the slides.

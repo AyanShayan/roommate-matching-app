@@ -49,4 +49,4 @@ YouTrack: https://ayanshayan.youtrack.cloud/projects/RMM
 The current requirements, plan and architecture are in [docs/pa2](docs/pa2/README.md). Documents of Pre-Defense 1 are in the other folders of `docs/`.
 
 ## Installation and Testing
-See [ml-service/README.md](ml-service/README.md) and [backend/README.md](backend/README.md). Setup of the mobile app will be added with its first runnable version.
+See [ml-service/README.md](ml-service/README.md), [backend/README.md](backend/README.md) and [mobile/README.md](mobile/README.md).
